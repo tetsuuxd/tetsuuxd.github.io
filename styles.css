@@ -1429,6 +1429,7 @@ ul {
 .game-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 16px;
 }
 .game-shot {
@@ -1438,7 +1439,7 @@ ul {
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: var(--bg-soft);
+  background: var(--bg-deep);
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 .game-shot:hover,
@@ -1451,7 +1452,7 @@ ul {
 .game-shot img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 500ms ease;

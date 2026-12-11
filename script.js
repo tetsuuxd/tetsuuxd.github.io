@@ -289,9 +289,39 @@
 
   function setPanelHeight(panel, open) {
     if (!panel) return;
+
     if (open) {
-      panel.style.maxHeight = panel.scrollHeight + 'px';
+      if (panel._openEnd) {
+        panel.removeEventListener('transitionend', panel._openEnd);
+        panel._openEnd = null;
+      }
+      // Ölçüm için önce doğal yüksekliği ölç
+      panel.style.maxHeight = 'none';
+      const fullHeight = panel.scrollHeight;
+
+      // Animasyonu 0'dan başlat
+      panel.style.maxHeight = '0px';
+      void panel.offsetHeight;
+      panel.style.maxHeight = fullHeight + 'px';
+
+      // Animasyon bitince kırpmayı tamamen kaldır.
+      // Böylece görseller animasyon sırasında/sonrasında yüklenirse içerik kesilmez.
+      const onEnd = (e) => {
+        if (e.propertyName !== 'max-height') return;
+        panel.style.maxHeight = 'none';
+        panel.removeEventListener('transitionend', onEnd);
+        panel._openEnd = null;
+      };
+      panel._openEnd = onEnd;
+      panel.addEventListener('transitionend', onEnd);
     } else {
+      if (panel._openEnd) {
+        panel.removeEventListener('transitionend', panel._openEnd);
+        panel._openEnd = null;
+      }
+      // Mevcut yükseklikten 0'a yumuşak kapanış
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      void panel.offsetHeight;
       panel.style.maxHeight = '0px';
     }
   }
@@ -324,7 +354,7 @@
 
     // Keep height in sync (e.g. when fonts load / window resizes)
     window.addEventListener('resize', () => {
-      if (card.classList.contains('open')) setPanelHeight(panel, true);
+      if (card.classList.contains('open') && panel) panel.style.maxHeight = 'none';
     });
   });
 
@@ -491,7 +521,7 @@
     }
     // Recalculate open panels after fonts load
     document.querySelectorAll('.game-card.open .game-panel').forEach((panel) => {
-      panel.style.maxHeight = panel.scrollHeight + 'px';
+      panel.style.maxHeight = 'none';
     });
   });
 
