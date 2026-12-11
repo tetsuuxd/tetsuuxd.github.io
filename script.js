@@ -186,8 +186,8 @@
 
     // Update page title
     document.title = currentLang === 'tr'
-      ? 'tetsuuxd | Kişisel Site'
-      : 'tetsuuxd | Personal Site';
+      ? 'tetsuuxd — geliştirici & oyuncu'
+      : 'tetsuuxd — developer & gamer';
   }
 
   langButtons.forEach((btn) => {
