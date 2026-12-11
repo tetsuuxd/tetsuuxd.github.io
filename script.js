@@ -54,6 +54,7 @@
       'games.kicker': 'Games',
       'games.title': 'Games',
       'games.desc': "I play all kinds of games, especially MMORPG and RPG games. I also like Genshin Impact, Chess, and Mobile Legends.",
+      'games.galleryTitle': 'Screenshots',
       'games.robloxSummary': 'My favorite game + dev/tester experience',
       'games.featured': 'Featured',
       'games.favorite': 'Favorite',
@@ -119,6 +120,7 @@
       'games.kicker': 'Oyunlar',
       'games.title': 'Oyunlar',
       'games.desc': 'Her tür oyunu oynuyorum, özellikle MMORPG ve RPG oyunlarını seviyorum. Genshin Impact, Satranç ve Mobile Legends da oynuyorum.',
+      'games.galleryTitle': 'Ekran Görüntüleri',
       'games.robloxSummary': 'Favori oyunum + developer/tester deneyimi',
       'games.featured': 'Öne Çıkan',
       'games.favorite': 'Favorim',
@@ -444,11 +446,35 @@
   window.addEventListener('scroll', updateActiveLink, { passive: true });
 
   // ---------------------------
+  // Scroll progress + back to top
+  // ---------------------------
+  const progressEl = document.getElementById('scrollProgress');
+  const toTopBtn = document.getElementById('toTop');
+
+  function updateScrollUI() {
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    if (progressEl) progressEl.style.transform = 'scaleX(' + ratio + ')';
+    if (toTopBtn) toTopBtn.classList.toggle('show', window.scrollY > 500);
+  }
+
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+
+  if (toTopBtn) {
+    toTopBtn.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
+  // ---------------------------
   // Init
   // ---------------------------
   applyLanguage(currentLang);
   createParticles();
   updateActiveLink();
+  updateScrollUI();
 
   // Set footer year
   const yearEl = document.getElementById('year');
