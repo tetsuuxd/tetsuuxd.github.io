@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="tetsuuxd - Amateur software developer and gamer. Personal website." />
+  <title>tetsuuxd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+    <svg class="bg-rune rune-a" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1"/>
+      <circle cx="100" cy="100" r="40" stroke="currentColor" stroke-width="1"/>
+      <path d="M100 8 L118 72 L192 72 L132 112 L154 182 L100 140 L46 182 L68 112 L8 72 L82 72 Z" stroke="currentColor" stroke-width="1" />
+      <path d="M100 45 L145 130 L55 130 Z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="100" cy="100" r="6" fill="currentColor" opacity="0.6"/>
+    </svg>
+    <svg class="bg-rune rune-b" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="1"/>
+      <rect x="52" y="52" width="96" height="96" rx="6" stroke="currentColor" stroke-width="1" transform="rotate(45 100 100)"/>
+      <rect x="52" y="52" width="96" height="96" rx="6" stroke="currentColor" stroke-width="1"/>
+      <circle cx="100" cy="100" r="18" stroke="currentColor" stroke-width="1"/>
+      <circle cx="100" cy="100" r="4" fill="currentColor" opacity="0.6"/>
+    </svg>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <span class="brand-slime" aria-hidden="true">
+          <span class="slime-body">
+            <span class="slime-eye eye-l"></span>
+            <span class="slime-eye eye-r"></span>
+          </span>
+        </span>
+        <span class="brand-name">tetsuuxd</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#games" class="nav-link" data-i18n="nav.games">Games</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="lang-switch" aria-label="Language switch">
+          <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-divider" aria-hidden="true">/</span>
+          <button class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" aria-hidden="true">
+            <span class="eyebrow-line"></span>
+          </p>
+          <h1 class="hero-title">
+            <span class="hero-nick">tetsuuxd</span>
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Amateur Software Developer &amp; Gamer</p>
+          <p class="hero-desc" data-i18n="hero.desc">
+            I like coding, learning new things, and building stuff for fun. I'm still improving, but I enjoy the process a lot.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span data-i18n="hero.btnProjects">See Projects</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#games">
+              <span data-i18n="hero.btnGames">Games</span>
+            </a>
+          </div>
+
+          <div class="social-row" aria-label="Social media links">
+            <a class="social-btn" href="https://www.instagram.com/yigit.altyyyy/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>
+            </a>
+            <a class="social-btn" href="https://www.youtube.com/@tetsuuxd" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M23 12s0-3.5-.45-5.2a2.5 2.5 0 0 0-1.77-1.77C19.05 4.58 12 4.58 12 4.58s-7.05 0-8.78.45A2.5 2.5 0 0 0 1.45 6.8C1 8.5 1 12 1 12s0 3.5.45 5.2a2.5 2.5 0 0 0 1.77 1.77c1.73.45 8.78.45 8.78.45s7.05 0 8.78-.45a2.5 2.5 0 0 0 1.77-1.77c.45-1.7.45-5.2.45-5.2Z" stroke="currentColor" stroke-width="1.7"/><path d="m9.75 15.02 5.75-3.02-5.75-3.02v6.04Z" fill="currentColor"/></svg>
+            </a>
+            <a class="social-btn" href="https://github.com/tetsuuxd" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" fill="currentColor"/></svg>
+            </a>
+            <button class="social-btn discord-btn" id="discordBtn" aria-label="Copy Discord username" title="Discord: tetsuuxd" data-copy="tetsuuxd">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 10.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm7 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" fill="currentColor"/><path d="M7.4 5.5 9 4.8a12.7 12.7 0 0 1 6 0l1.6.7 1.2 2.6c.8 1.8 1.3 3.8 1.4 5.8-.9 1-2.1 1.8-3.4 2.3l-1-1.6c.6-.2 1.1-.5 1.6-.8-.3.2-.7.4-1 .5-1.4.6-2.9.9-4.4.9s-3-.3-4.4-.9c-.3-.1-.7-.3-1-.5.5.3 1 .6 1.6.8l-1 1.6c-1.3-.5-2.5-1.3-3.4-2.3.1-2 .6-4 1.4-5.8l1.2-2.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              <span class="discord-tooltip" id="discordTooltip" data-i18n="hero.copy">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="slime-card profile-card">
+            <div class="slime-aura"></div>
+            <div class="slime-ring ring-1"></div>
+            <div class="slime-ring ring-2"></div>
+            <div class="slime-core profile-core">
+              <div class="profile-image-wrap">
+                <div class="profile-image-glow" aria-hidden="true"></div>
+                <img class="profile-image" src="assets/images/hero-photo.jpg" alt="tetsuuxd profile photo" loading="eager" />
+              </div>
+              <p class="slime-title">tetsuuxd</p>
+              <p class="slime-sub" data-i18n="hero.slimeSub">developer • gamer</p>
+            </div>
+            <div class="floating-tags">
+              <span class="float-tag tag-1">Lua</span>
+              <span class="float-tag tag-2">Python</span>
+              <span class="float-tag tag-3">RPG</span>
+              <span class="float-tag tag-4">Dev</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#about" aria-label="Scroll down">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span data-i18n="hero.scroll">Scroll</span>
+      </a>
+    </section>
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="about.kicker">About me</p>
+          <h2 class="section-title" data-i18n="about.title">About Me</h2>
+          <p class="section-desc" data-i18n="about.desc">A bit about me and what I'm learning.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel reveal">
+            <div class="panel-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 14.9 8.9 21.4 9.8 16.7 14.4 17.8 20.9 12 17.8 6.2 20.9 7.3 14.4 2.6 9.8 9.1 8.9 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="panel-title" data-i18n="about.whoTitle">Who I am</h3>
+            <p class="panel-text" data-i18n="about.whoText">
+              I'm tetsuuxd, an amateur software developer. I really like software and I enjoy learning by trying things myself.
+            </p>
+            <p class="panel-text muted" data-i18n="about.whoText2">
+              I also play a lot of games, mostly MMORPG and RPG games.
+            </p>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M13 5l-2 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="panel-title" data-i18n="about.skillsTitle">Skills &amp; Learning</h3>
+            <p class="panel-text" data-i18n="about.skillsText">
+              I have beginner-level knowledge in these, and I'm working to get better:
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag"><span class="skill-dot"></span>Roblox Lua <small data-i18n="about.level">Beginner</small></span>
+              <span class="skill-tag"><span class="skill-dot"></span>Python <small data-i18n="about.level">Beginner</small></span>
+              <span class="skill-tag"><span class="skill-dot"></span>C# <small data-i18n="about.level">Beginner</small></span>
+              <span class="skill-tag"><span class="skill-dot"></span>HTML <small data-i18n="about.level">Beginner</small></span>
+              <span class="skill-tag"><span class="skill-dot"></span>CSS <small data-i18n="about.level">Beginner</small></span>
+            </div>
+            <div class="learning-note">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="about.learning">Still learning and getting better.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="projects.kicker">Projects</p>
+          <h2 class="section-title" data-i18n="projects.title">Projects</h2>
+          <p class="section-desc" data-i18n="projects.desc">I don't have a big project to show yet. I'll add my projects here later.</p>
+        </div>
+
+        <div class="projects-grid">
+          <div class="project-card coming-soon reveal">
+            <div class="project-glow" aria-hidden="true"></div>
+            <div class="project-top">
+              <div class="project-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+              <span class="status-badge badge-soon" data-i18n="projects.soonBadge">Cooking</span>
+            </div>
+            <h3 class="project-title" data-i18n="projects.soonTitle">Cooking something up</h3>
+            <p class="project-text" data-i18n="projects.soonText">
+              I'm cooking up some projects. When they're ready, I'll drop them here.
+            </p>
+            <div class="project-slots">
+              <div class="slot-line"></div>
+              <div class="slot-line short"></div>
+              <div class="slot-line"></div>
+            </div>
+          </div>
+
+          <div class="project-card placeholder-card reveal">
+            <div class="placeholder-inner">
+              <div class="placeholder-icon">+</div>
+              <p data-i18n="projects.slot">Empty slot for later</p>
+            </div>
+          </div>
+
+          <div class="project-card placeholder-card reveal">
+            <div class="placeholder-inner">
+              <div class="placeholder-icon">+</div>
+              <p data-i18n="projects.slot">Empty slot for later</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="games.kicker">Games</p>
+          <h2 class="section-title" data-i18n="games.title">Games</h2>
+          <p class="section-desc" data-i18n="games.desc">
+            I play all kinds of games, especially MMORPG and RPG games. I also like Genshin Impact, Chess, and Mobile Legends.
+          </p>
+        </div>
+
+        <div class="game-cards">
+          <!-- ROBLOX CARD -->
+          <article class="game-card reveal" id="robloxCard">
+            <button class="game-card-toggle" aria-expanded="false" aria-controls="robloxPanel">
+              <div class="game-card-left">
+                <div class="game-icon roblox-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.164 2 2 18.836 18.836 22 22 5.164 5.164 2Zm7.37 7.086 3.38.635-.635 3.38-3.38-.635.635-3.38Z"/></svg>
+                </div>
+                <div class="game-card-info">
+                  <h3 class="game-card-title">Roblox</h3>
+                  <p class="game-card-summary" data-i18n="games.robloxSummary">My favorite game + dev/tester experience</p>
+                </div>
+              </div>
+              <div class="game-card-right">
+                <span class="game-pill" data-i18n="games.favorite">Favorite</span>
+                <span class="chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <div class="game-panel" id="robloxPanel">
+              <div class="game-panel-inner">
+                <p class="game-intro" data-i18n="games.robloxIntro">
+                  Roblox is my favorite. I like playing it, but I also enjoy the dev side. I know how games are made, and I'm mainly good at scripting. I also have some experience with animation, modeling, and VFX.
+                </p>
+
+                <div class="exp-block">
+                  <h4 class="exp-heading">
+                    <span class="exp-heading-icon">&#9733;</span>
+                    <span data-i18n="games.robloxFeatured">Known games I worked on</span>
+                  </h4>
+                  <div class="exp-list">
+                    <div class="exp-item">
+                      <div class="exp-item-main">
+                        <span class="exp-name">Slimebound</span>
+                        <span class="exp-meta" data-i18n="games.testerRole">Tester</span>
+                      </div>
+                      <span class="badge badge-active" data-i18n="games.active">Active Tester</span>
+                    </div>
+                    <div class="exp-item">
+                      <div class="exp-item-main">
+                        <span class="exp-name">Weak Legacy 1</span>
+                        <span class="exp-meta" data-i18n="games.testerRole">Tester</span>
+                      </div>
+                      <span class="badge badge-completed" data-i18n="games.completed">Completed</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="exp-block">
+                  <h4 class="exp-heading">
+                    <span class="exp-heading-icon">&#9670;</span>
+                    <span data-i18n="games.robloxOther">Other games I test</span>
+                  </h4>
+                  <div class="exp-list compact">
+                    <div class="exp-item">
+                      <div class="exp-item-main">
+                        <span class="exp-name">Jujutsu Culling</span>
+                        <span class="exp-meta" data-i18n="games.testerRole">Tester</span>
+                      </div>
+                      <span class="badge badge-active" data-i18n="games.activeShort">Active</span>
+                    </div>
+                    <div class="exp-item">
+                      <div class="exp-item-main">
+                        <span class="exp-name">A Hunter's Dream</span>
+                        <span class="exp-meta" data-i18n="games.testerRole">Tester</span>
+                      </div>
+                      <span class="badge badge-active" data-i18n="games.activeShort">Active</span>
+                    </div>
+                    <div class="exp-item">
+                      <div class="exp-item-main">
+                        <span class="exp-name">Ygg Drasil</span>
+                        <span class="exp-meta" data-i18n="games.testerRole">Tester</span>
+                      </div>
+                      <span class="badge badge-active" data-i18n="games.activeShort">Active</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gallery-note">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18"><path d="M4 7h3l2-2h6l2 2h3v12H4V7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span data-i18n="games.photoNote">I can add photos/screenshots here later.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- MINECRAFT CARD -->
+          <article class="game-card reveal" id="minecraftCard">
+            <button class="game-card-toggle" aria-expanded="false" aria-controls="minecraftPanel">
+              <div class="game-card-left">
+                <div class="game-icon minecraft-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3Zm10 0h8v8h-8V3ZM3 13h8v8H3v-8Zm10 2h3v-2h2v2h3v3h-3v3h-2v-3h-3v-3Z"/></svg>
+                </div>
+                <div class="game-card-info">
+                  <h3 class="game-card-title">Minecraft</h3>
+                  <p class="game-card-summary" data-i18n="games.mcSummary">A game I've played since I was a kid</p>
+                </div>
+              </div>
+              <div class="game-card-right">
+                <span class="game-pill alt" data-i18n="games.featured">Featured</span>
+                <span class="chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <div class="game-panel" id="minecraftPanel">
+              <div class="game-panel-inner">
+                <p class="game-intro" data-i18n="games.mcIntro">
+                  I've been playing Minecraft since I was little. It's still one of my favorites.
+                </p>
+                <div class="exp-block">
+                  <h4 class="exp-heading">
+                    <span class="exp-heading-icon">&#9876;</span>
+                    <span data-i18n="games.mcModes">What I like playing</span>
+                  </h4>
+                  <div class="mode-tags">
+                    <span class="mode-tag">Bedwars</span>
+                    <span class="mode-tag">SMP</span>
+                    <span class="mode-tag">PvP</span>
+                  </div>
+                </div>
+                <div class="gallery-note">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="18" height="18"><path d="M4 7h3l2-2h6l2 2h3v12H4V7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span data-i18n="games.photoNote">I can add photos/screenshots here later.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Extra games strip -->
+        <div class="also-play reveal">
+          <p class="also-play-label" data-i18n="games.alsoPlay">I also play:</p>
+          <div class="also-play-tags">
+            <span class="also-tag">Genshin Impact</span>
+            <span class="also-tag">Chess</span>
+            <span class="also-tag">Mobile Legends</span>
+            <span class="also-tag" data-i18n="games.mmorpgs">MMORPGs</span>
+            <span class="also-tag" data-i18n="games.rpgs">RPGs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / SOCIALS -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
+          <h2 class="section-title" data-i18n="contact.title">Socials</h2>
+          <p class="section-desc" data-i18n="contact.desc">Here are my accounts.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <a class="contact-card" href="https://www.instagram.com/yigit.altyyyy/?hl=en" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-name">Instagram</span>
+              <span class="contact-handle">@yigit.altyyyy</span>
+            </div>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a class="contact-card" href="https://www.youtube.com/@tetsuuxd" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M23 12s0-3.5-.45-5.2a2.5 2.5 0 0 0-1.77-1.77C19.05 4.58 12 4.58 12 4.58s-7.05 0-8.78.45A2.5 2.5 0 0 0 1.45 6.8C1 8.5 1 12 1 12s0 3.5.45 5.2a2.5 2.5 0 0 0 1.77 1.77c1.73.45 8.78.45 8.78.45s7.05 0 8.78-.45a2.5 2.5 0 0 0 1.77-1.77c.45-1.7.45-5.2.45-5.2Z" stroke="currentColor" stroke-width="1.7"/><path d="m9.75 15.02 5.75-3.02-5.75-3.02v6.04Z" fill="currentColor"/></svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-name">YouTube</span>
+              <span class="contact-handle">@tetsuuxd</span>
+            </div>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a class="contact-card" href="https://github.com/tetsuuxd" target="_blank" rel="noopener noreferrer">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" fill="currentColor"/></svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-name">GitHub</span>
+              <span class="contact-handle">tetsuuxd</span>
+            </div>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <button class="contact-card contact-card-btn" id="discordCardBtn" data-copy="tetsuuxd" aria-label="Copy Discord username">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 10.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm7 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" fill="currentColor"/><path d="M7.4 5.5 9 4.8a12.7 12.7 0 0 1 6 0l1.6.7 1.2 2.6c.8 1.8 1.3 3.8 1.4 5.8-.9 1-2.1 1.8-3.4 2.3l-1-1.6c.6-.2 1.1-.5 1.6-.8-.3.2-.7.4-1 .5-1.4.6-2.9.9-4.4.9s-3-.3-4.4-.9c-.3-.1-.7-.3-1-.5.5.3 1 .6 1.6.8l-1 1.6c-1.3-.5-2.5-1.3-3.4-2.3.1-2 .6-4 1.4-5.8l1.2-2.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-name">Discord</span>
+              <span class="contact-handle" id="discordHandle">tetsuuxd</span>
+            </div>
+            <span class="contact-arrow copy-indicator" id="discordCopyIndicator" data-i18n="contact.copy">Copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-slime" aria-hidden="true"></span>
+        <span class="footer-name">tetsuuxd</span>
+      </div>
+      <p class="footer-text" data-i18n="footer.made">Made by tetsuuxd.</p>
+      <p class="footer-copy">&copy; <span id="year"></span> tetsuuxd</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
