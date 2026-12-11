@@ -349,6 +349,15 @@
 
       card.classList.toggle('open', !isOpen);
       btn.setAttribute('aria-expanded', String(!isOpen));
+
+      // Kart açılırken içindeki tembel (lazy) görselleri hemen yükle.
+      // Böylece fotoğraflar aşağıda kalsa bile boş kutu olarak görünmez.
+      if (!isOpen && panel) {
+        panel.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+          img.loading = 'eager';
+        });
+      }
+
       setPanelHeight(panel, !isOpen);
     });
 
